@@ -21,7 +21,7 @@ export function TestimonialsSection() {
     ]
 
     return (
-        <section className="testimonials">
+        <section className="testimonials animate-section" id="temoignages">
             <div className="section-heading">
                 <span className="section-label">Témoignages</span>
                 <h2 className="section-title">Ce que disent <em>les parents</em></h2>

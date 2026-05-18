@@ -1,14 +1,44 @@
+import { useEffect, useState } from 'react'
 import heroImage from '../assets/img_1.jpeg'
 
 const stats = [
-    { value: '28+', label: 'Années d’expérience' },
-    { value: '1 200+', label: 'Élèves accompagnés' },
-    { value: '35', label: 'Activités pédagogiques' },
+    { target: 10, suffix: '+', label: 'Années d’expérience' },
+    { target: 1200, suffix: '+', label: 'Élèves accompagnés' },
+    { target: 15, suffix: '', label: 'Activités pédagogiques' },
 ]
 
 export function Hero() {
+    const [countValues, setCountValues] = useState<string[]>(() => stats.map(() => '0'))
+    const [mounted, setMounted] = useState(false)
+
+    useEffect(() => {
+        setMounted(true)
+
+        let frameId = 0
+        const duration = 1400
+        const startTime = performance.now()
+
+        const animate = (time: number) => {
+            const progress = Math.min(1, (time - startTime) / duration)
+            const nextValues = stats.map((stat) => {
+                const current = Math.floor(stat.target * progress)
+                const formatted = current.toLocaleString('fr-FR')
+                return `${formatted}${stat.suffix}`
+            })
+
+            setCountValues(nextValues)
+
+            if (progress < 1) {
+                frameId = requestAnimationFrame(animate)
+            }
+        }
+
+        frameId = requestAnimationFrame(animate)
+        return () => cancelAnimationFrame(frameId)
+    }, [])
+
     return (
-        <section className="hero" id="hero">
+        <section className={`hero ${mounted ? 'hero-animate' : 'hero-init'}`} id="hero">
             <div className="hero-bg-pattern" />
             <div className="hero-decor-line" />
             <div className="hero-left">
@@ -21,13 +51,13 @@ export function Hero() {
                     moderne et centré sur le potentiel de chaque élève.
                 </p>
                 <div className="hero-actions">
-                    <a className="btn-primary" href="#about">Découvrir</a>
-                    <a className="btn-secondary" href="#programs">Nos programmes</a>
+                    <a className="btn-primary" href="#apropos">Découvrir</a>
+                    <a className="btn-secondary" href="#programmes">Nos programmes</a>
                 </div>
                 <div className="hero-stats">
-                    {stats.map((stat) => (
+                    {stats.map((stat, index) => (
                         <div key={stat.label} className="stat-block">
-                            <div className="stat-num">{stat.value}</div>
+                            <div className="stat-num">{countValues[index]}</div>
                             <div className="stat-label">{stat.label}</div>
                         </div>
                     ))}

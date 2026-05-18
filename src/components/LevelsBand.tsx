@@ -1,4 +1,4 @@
-const levels = ['Maternelle', 'Primaire', 'Collège', 'Lycée', 'Section sportive']
+const levels = ['Préscolaire', 'Primaire', 'Secondaire 1', ]
 
 export function LevelsBand() {
     return (

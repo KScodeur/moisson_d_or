@@ -128,7 +128,7 @@ nav {
 .hero {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   position: relative;
   overflow: hidden;
   padding: 120px 5% 80px;
@@ -152,6 +152,29 @@ nav {
   left: 50%;
   width: 1px;
   background: rgba(200, 148, 26, 0.15);
+}
+
+.hero-left,
+.hero-right,
+.hero-eyebrow,
+.hero h1,
+.hero-sub,
+.hero-actions,
+.hero-stats {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.hero-animate .hero-left,
+.hero-animate .hero-right,
+.hero-animate .hero-eyebrow,
+.hero-animate .hero h1,
+.hero-animate .hero-sub,
+.hero-animate .hero-actions,
+.hero-animate .hero-stats {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero-left {
@@ -202,11 +225,60 @@ nav {
   color: var(--gold-light);
 }
 
+.hero-animate .hero-eyebrow {
+  transition-delay: 0.1s;
+}
+
+.hero-animate .hero-left h1,
+.hero.hero-animate h1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.hero-animate .hero-sub {
+  transition-delay: 0.3s;
+}
+
+.hero-animate .hero-actions {
+  transition-delay: 0.4s;
+}
+
+.hero-animate .hero-stats {
+  transition-delay: 0.55s;
+}
+
+.hero-animate .hero-school-card {
+  transition-delay: 0.35s;
+}
+
 .hero-sub {
   max-width: 520px;
   color: rgba(255, 255, 255, 0.7);
   font-size: 16px;
   line-height: 1.8;
+}
+
+.animate-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.animate-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.animate-section .section-heading {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.animate-section.is-visible .section-heading {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero-actions {
@@ -281,13 +353,15 @@ nav {
   z-index: 1;
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   padding-left: 24px;
 }
 
 .hero-school-card {
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 760px;
+  min-height: 720px;
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid rgba(200, 148, 26, 0.2);
@@ -296,7 +370,8 @@ nav {
 
 .hero-school-img {
   width: 100%;
-  height: 360px;
+  height: 100%;
+  min-height: 560px;
   object-fit: cover;
   display: block;
   background: linear-gradient(135deg, rgba(200, 148, 26, 0.22), #121212);
@@ -308,6 +383,14 @@ nav {
   align-items: center;
   gap: 12px;
   padding: 20px 24px;
+}
+
+.hero-school-card:hover .hero-school-img {
+  transform: scale(1.02);
+}
+
+.hero-school-img {
+  transition: transform 0.5s ease;
 }
 
 .hero-card-tag {
@@ -479,8 +562,39 @@ section {
 }
 
 .pillar-icon {
-  font-size: 22px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
   margin-bottom: 10px;
+  color: var(--white);
+}
+
+.pillar-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+}
+
+.pillar-icon--excellence {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.pillar-icon--epanouissement {
+  background: var(--accent-green);
+  color: #fff;
+}
+
+.pillar-icon--bienveillance {
+  background: #5eb5a6;
+  color: #fff;
+}
+
+.pillar-icon--innovation {
+  background: #6b5bff;
+  color: #fff;
 }
 
 .pillar h4 {
@@ -517,27 +631,30 @@ section {
 }
 
 .prog-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(200, 148, 26, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius);
   overflow: hidden;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .prog-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
   border-color: rgba(200, 148, 26, 0.4);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.18);
 }
 
 .prog-card-img {
-  min-height: 160px;
-  display: grid;
-  place-items: center;
-  padding: 28px;
-  background: linear-gradient(135deg, rgba(200, 148, 26, 0.18), rgba(255, 255, 255, 0.05));
-  color: var(--white);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.prog-card-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .prog-card-body {
@@ -554,10 +671,6 @@ section {
   margin: 0;
   color: rgba(255, 255, 255, 0.72);
   line-height: 1.7;
-}
-
-.contact {
-  background: linear-gradient(180deg, rgba(255, 250, 240, 0.95), rgba(255, 255, 255, 1));
 }
 
 .contact-actions {
@@ -578,23 +691,29 @@ section {
 
 .excellence-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin: 0 auto 60px;
+  max-width: 820px;
 }
 
 .excellence-header p {
   margin: 0 auto;
   max-width: 560px;
   color: var(--gray-mid);
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .excellence-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
+  align-items: start;
 }
 
 .exc-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
   background: var(--white);
   border-radius: var(--radius);
   padding: 36px 28px;
@@ -639,11 +758,11 @@ section {
 }
 
 .info-item {
-  padding: 36px 28px;
+  padding: 1px 24px;
   border-right: 1px solid rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .info-item:last-child {
@@ -1007,7 +1126,9 @@ footer {
 
   .about-grid,
   .programs-grid,
-  .about-pillars {
+  .about-pillars,
+  .excellence-grid,
+  .testi-grid {
     grid-template-columns: 1fr;
   }
 

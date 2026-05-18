@@ -1,3 +1,5 @@
+import { MapPin, Phone, Mail } from 'lucide-react'
+
 export function Footer() {
     return (
         <footer>
@@ -6,9 +8,9 @@ export function Footer() {
                     <div className="name">La Moisson <span>D'Or</span></div>
                     <p>Groupe Scolaire La Moisson D'Or (G.S.M.O) — Une autre façon de faire l'école, du préscolaire au secondaire.</p>
                     <div className="footer-contact">
-                        <span>📍 16 B.P. 495, Akato-Viépé, Lomé</span>
-                        <a href="tel:+22897302709">📞 +228 97 30 27 09</a>
-                        <a href="mailto:info@gsmoisondor.com">✉ info@gsmoisondor.com</a>
+                        <span><MapPin size={14} /> 16 B.P. 495, Akato-Viépé, Lomé</span>
+                        <a href="tel:+22897979797"><Phone size={14} /> +228 97 97 97 97</a>
+                        <a href="mailto:info@gsmoisondor.com"><Mail size={14} /> info@gsmoisondor.com</a>
                     </div>
                 </div>
                 <div className="footer-col">
@@ -34,8 +36,8 @@ export function Footer() {
                     <ul>
                         <li><a href="#contact">Contact</a></li>
                         <li><a href="#inscription">Pré-inscription</a></li>
-                        <li><a href="#programmes">Calendrier</a></li>
-                        <li><a href="#excellence">Témoignages</a></li>
+                        <li><a href="#rentree">Calendrier</a></li>
+                        <li><a href="#temoignages">Témoignages</a></li>
                     </ul>
                 </div>
             </div>

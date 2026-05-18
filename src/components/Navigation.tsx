@@ -14,6 +14,7 @@ export function Navigation() {
                 <li><a href="#apropos">À propos</a></li>
                 <li><a href="#programmes">Programmes</a></li>
                 <li><a href="#excellence">Excellence</a></li>
+                <li><a href="#temoignages">Témoignages</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
