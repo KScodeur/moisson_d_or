@@ -1,0 +1,48 @@
+export function Footer() {
+    return (
+        <footer>
+            <div className="footer-grid">
+                <div className="footer-brand">
+                    <div className="name">La Moisson <span>D'Or</span></div>
+                    <p>Groupe Scolaire La Moisson D'Or (G.S.M.O) — Une autre façon de faire l'école, du préscolaire au secondaire.</p>
+                    <div className="footer-contact">
+                        <span>📍 16 B.P. 495, Akato-Viépé, Lomé</span>
+                        <a href="tel:+22897302709">📞 +228 97 30 27 09</a>
+                        <a href="mailto:info@gsmoisondor.com">✉ info@gsmoisondor.com</a>
+                    </div>
+                </div>
+                <div className="footer-col">
+                    <h4>Programmes</h4>
+                    <ul>
+                        <li><a href="#programmes">Préscolaire</a></li>
+                        <li><a href="#programmes">Primaire</a></li>
+                        <li><a href="#programmes">Secondaire I</a></li>
+                        <li><a href="#programmes">Activités</a></li>
+                    </ul>
+                </div>
+                <div className="footer-col">
+                    <h4>L'École</h4>
+                    <ul>
+                        <li><a href="#apropos">À propos</a></li>
+                        <li><a href="#excellence">Excellence</a></li>
+                        <li><a href="#inscription">Inscription</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div className="footer-col">
+                    <h4>Familles</h4>
+                    <ul>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#inscription">Pré-inscription</a></li>
+                        <li><a href="#programmes">Calendrier</a></li>
+                        <li><a href="#excellence">Témoignages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div className="footer-bottom">
+                <span>© 2025 Groupe Scolaire La Moisson D'Or. Tous droits réservés.</span>
+                <span className="footer-motto">Une autre façon de faire l'école.</span>
+            </div>
+        </footer>
+    )
+}

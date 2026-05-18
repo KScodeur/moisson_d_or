@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+
+:root {
+  --gold: #c8941a;
+  --gold-light: #f5d87a;
+  --gold-pale: #fdf6e3;
+  --gold-dark: #8b6110;
+  --black: #0d0d0d;
+  --charcoal: #1a1a1a;
+  --gray-dark: #2e2e2e;
+  --gray-mid: #5a5a5a;
+  --gray-light: #f5f4f0;
+  --white: #ffffff;
+  --accent-green: #2d6a4f;
+  --accent-green-light: #d8f3dc;
+  --heading: 'Playfair Display', Georgia, serif;
+  --body: 'DM Sans', sans-serif;
+  --radius: 16px;
+  --radius-sm: 8px;
+  --shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+
+  color: var(--black);
+  background: var(--white);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.7;
+  font-smooth: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--black);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+span {
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    font-size: 15px;
+  }
+}
