@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
 
 :root {
   --gold: #c8941a;
@@ -13,7 +13,7 @@
   --white: #ffffff;
   --accent-green: #2d6a4f;
   --accent-green-light: #d8f3dc;
-  --heading: 'Playfair Display', Georgia, serif;
+  --heading: 'Lora', Georgia, serif;
   --body: 'DM Sans', sans-serif;
   --radius: 16px;
   --radius-sm: 8px;
