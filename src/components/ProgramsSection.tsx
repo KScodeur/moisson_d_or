@@ -4,22 +4,22 @@ import creativeProgramImg from '../assets/img_2.jpeg'
 
 const programs = [
     {
-        title: 'Programme général',
-        description: 'Cours adaptés du primaire au lycée avec soutien scolaire et ateliers d’ouverture culturelle.',
+        title: 'Programme académique',
+        description: 'Un enseignement complet du préscolaire au secondaire I avec un accompagnement pédagogique adapté à chaque élève.',
         image: generalProgramImg,
         imageAlt: 'Salle de classe moderne',
     },
     {
-        title: 'Section sportive',
-        description: 'Encadrement professionnel pour les élèves sportifs et un suivi scolaire rigoureux.',
+        title: 'Activités éducatives',
+        description: 'Des activités sportives, culturelles et récréatives pour favoriser l’épanouissement et la discipline des élèves.',
         image: creativeProgramImg,
-        imageAlt: 'Élèves en activité sportive',
+        imageAlt: 'Élèves en activité scolaire',
     },
     {
-        title: 'Ateliers créatifs',
-        description: 'Musique, informatique, arts et activités pratiques sont proposés pour développer les talents et la créativité des élèves.',
+        title: 'Ateliers numériques et artistiques',
+        description: 'Initiation à l’informatique, à la musique et aux arts créatifs dans un cadre moderne et stimulant.',
         image: generalProgramImg,
-        imageAlt: 'Atelier créatif en école',
+        imageAlt: 'Atelier informatique et musique',
     },
 ]
 
@@ -27,7 +27,7 @@ export function ProgramsSection() {
     return (
         <section className="programs animate-section" id="programmes">
             <SectionHeading
-                label="Nos filières"
+                label="Nos programmes"
                 title={<>Un parcours construit pour chaque élève</>}
             />
             <div className="programs-grid">
