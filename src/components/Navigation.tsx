@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
 
 export function Navigation() {
     const [isOpen, setIsOpen] = useState(false)
@@ -22,9 +23,7 @@ export function Navigation() {
                 aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
                 onClick={() => setIsOpen((current) => !current)}
             >
-                <span />
-                <span />
-                <span />
+                {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
 
             <ul className="nav-links">

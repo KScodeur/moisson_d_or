@@ -144,33 +144,10 @@ body {
   background: rgba(255, 255, 255, 0.16);
 }
 
-.nav-toggle span {
-  display: block;
+.nav-toggle svg {
   width: 20px;
-  height: 2px;
-  background: white;
-  border-radius: 999px;
-  position: relative;
-}
-
-.nav-toggle span::before,
-.nav-toggle span::after {
-  content: '';
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: white;
-  border-radius: 999px;
-  position: absolute;
-  left: 0;
-}
-
-.nav-toggle span::before {
-  top: -7px;
-}
-
-.nav-toggle span::after {
-  top: 7px;
+  height: 20px;
+  color: white;
 }
 
 .nav-open .nav-links {
@@ -1204,11 +1181,21 @@ footer {
   .hero {
     grid-template-columns: 1fr;
     padding-top: 100px;
+    overflow: visible;
   }
 
   .hero-right {
     padding-left: 0;
     margin-top: 40px;
+    align-items: flex-start;
+  }
+
+  .hero-school-card {
+    min-height: auto;
+  }
+
+  .hero-school-img {
+    min-height: 320px;
   }
 
   .about-grid,

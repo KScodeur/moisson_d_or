@@ -42,7 +42,7 @@ export function Footer() {
                 </div>
             </div>
             <div className="footer-bottom">
-                <span>© 2025 Groupe Scolaire La Moisson D'Or. Tous droits réservés.</span>
+                <span>© 2026 Groupe Scolaire La Moisson D'Or. Tous droits réservés.</span>
                 <span className="footer-motto">Une autre façon de faire l'école.</span>
             </div>
         </footer>
