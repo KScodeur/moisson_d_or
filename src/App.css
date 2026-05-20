@@ -514,7 +514,7 @@ section {
   margin: 0;
   font-family: var(--heading);
   font-size: clamp(28px, 4vw, 48px);
-  line-height: 1.08;
+  line-height: 1.04;
   font-weight: 900;
   color: var(--black);
 }
@@ -971,7 +971,7 @@ section {
   font-size: 32px;
   font-weight: 700;
   color: #ffffff;
-  line-height: 1.2;
+  line-height: 1.05;
   margin: 0;
 }
 
@@ -1069,6 +1069,7 @@ section {
   font-weight: 900;
   color: var(--white);
   margin: 12px 0 20px;
+  line-height: 1.05;
 }
 
 .cta-content h2 em {
