@@ -4,22 +4,46 @@ import creativeProgramImg from '../assets/img_2.jpeg'
 
 const programs = [
     {
-        title: 'Programme académique',
-        description: 'Un enseignement complet du préscolaire au secondaire I avec un accompagnement pédagogique adapté à chaque élève.',
+        label: 'PRÉSCOLAIRE',
+        title: 'Maternelle',
+        description: 'Un cadre affectueux et stimulant pour éveiller la curiosité dès le plus jeune âge.',
+        points: [
+            'Langues & motricité',
+            'Jeux éducatifs',
+            'Éveil artistique',
+            'Anglais oral',
+        ],
+        footer: 'Dès 3 ans · Horaire 08H00',
         image: generalProgramImg,
-        imageAlt: 'Salle de classe moderne',
+        imageAlt: 'Photo préscolaire',
     },
     {
-        title: 'Activités éducatives',
-        description: 'Des activités sportives, culturelles et récréatives pour favoriser l’épanouissement et la discipline des élèves.',
+        label: 'PRIMAIRE',
+        title: 'École Primaire',
+        description: 'Les bases solides pour construire l’avenir : apprentissages structurés et esprit critique.',
+        points: [
+            'Suivi individualisé',
+            'Informatique dès CE1',
+            'Préparation CEPD',
+            'Activités extrascolaires',
+        ],
+        footer: 'CP – CM2 · Horaire 07H15',
         image: creativeProgramImg,
-        imageAlt: 'Élèves en activité scolaire',
+        imageAlt: 'Photo primaire',
     },
     {
-        title: 'Ateliers numériques et artistiques',
-        description: 'Initiation à l’informatique, à la musique et aux arts créatifs dans un cadre moderne et stimulant.',
+        label: 'SECONDAIRE I',
+        title: 'Collège',
+        description: 'Vers l’autonomie et l’excellence académique. Préparation sérieuse au BEPC.',
+        points: [
+            'Accompagnement BEPC',
+            'Projets interdisciplinaires',
+            'Encadrement renforcé',
+            'Orientation conseils',
+        ],
+        footer: '6ème – 3ème · Horaire 06H45',
         image: generalProgramImg,
-        imageAlt: 'Atelier informatique et musique',
+        imageAlt: 'Photo collège',
     },
 ]
 
@@ -28,17 +52,24 @@ export function ProgramsSection() {
         <section className="programs animate-section" id="programmes">
             <SectionHeading
                 label="Nos programmes"
-                title={<>Un parcours construit pour chaque élève</>}
+                title={<>Des filières adaptées à <span className="text-gold">chaque âge</span></>}
             />
             <div className="programs-grid">
                 {programs.map((program) => (
                     <article key={program.title} className="prog-card">
                         <div className="prog-card-img">
+                            <span className="prog-card-tag">{program.label}</span>
                             <img src={program.image} alt={program.imageAlt} className="prog-card-media" />
                         </div>
                         <div className="prog-card-body">
                             <h3>{program.title}</h3>
                             <p>{program.description}</p>
+                            <ul>
+                                {program.points.map((point) => (
+                                    <li key={point}>{point}</li>
+                                ))}
+                            </ul>
+                            <div className="prog-card-footer">{program.footer}</div>
                         </div>
                     </article>
                 ))}
